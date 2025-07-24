@@ -1,12 +1,12 @@
 import sqlite3 as sql
 
 #connect to SQLite
-con = sql.connect('db_web.db')
+con = sql.connect('data.db')
 
 #Create a Connection
 cur = con.cursor()
 
-#Drop users table if already exsist.
+#Drop users table if already exist.
 cur.execute("DROP TABLE IF EXISTS users")
 
 #Create users table  in db_web database
