@@ -1,0 +1,19 @@
+h2 {
+    color: #2c3e50;
+    text-align: center;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 10px solid;
+    padding: 8px;
+    text-align: left;
+}
+
+body {
+    background-color: red;
+}
