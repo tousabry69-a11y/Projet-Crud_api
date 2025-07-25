@@ -5,6 +5,7 @@
     {% if not client %}
         ID unique: <input name="customer_unique_id"><br>
     {% endif %}
+    Client ID: <input name="customer_unique_id" value="{{ client.customer_unique_id if client else ''  }}"><br>
     Commandes: <input name="order_id_count" value="{{ client.order_id_count if client else '' }}"><br>
     Score: <input name="review_score_mean" value="{{ client.review_score_mean if client else '' }}"><br>
     Produits: <input name="product_id_count" value="{{ client.product_id_count if client else '' }}"><br>

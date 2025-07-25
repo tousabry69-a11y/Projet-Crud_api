@@ -39,6 +39,7 @@ def add_client():
 def edit_client(id):
     client = Client.query.get_or_404(id)
     if request.method == 'POST':
+        client.customer_unique_id = request.form['customer_unique_id']
         client.order_id_count = request.form['order_id_count']
         client.review_score_mean = request.form['review_score_mean']
         client.product_id_count = request.form['product_id_count']
