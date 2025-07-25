@@ -15,6 +15,7 @@
             <div class="col"><input name="note_moyenne" class="form-control" placeholder="Note moyenne" required></div>
             <div class="col"><input name="nb_produits" class="form-control" placeholder="Nb produits" required></div>
             <div class="col"><input name="total_paiements" class="form-control" placeholder="Total paiements" required></div>
+            <div class="col"><input name="score_moyen" class="form-control" placeholder="Score Moyen" required></div>
             <div class="col"><input name="code_postal" class="form-control" placeholder="Code postal" required></div>
             <div class="col"><button class="btn btn-primary" type="submit">Ajouter un client</button></div>
         </div>
@@ -28,6 +29,7 @@
                 <th>Note moyenne</th>
                 <th>Nombre de produits</th>
                 <th>Total paiements</th>
+                <th>Score Moyen</th>
                 <th>Code postal</th>
                 <th>Actions</th>
             </tr>
@@ -35,14 +37,17 @@
         <tbody>
             {% for client in clients %}
             <tr>
-               <td>{{ client['customer_unique_id'] }}</td>
-<td>{{ client['order_id_count'] }}</td>
-<td>{{ client['review_score_mean'] }}</td>
-<td>{{ client['product_id_count'] }}</td>
-<td>{{ client['total_payment_value_sum'] }}</td>
-<td>{{ client['customer_zip_code_prefix_last'] }}</td>
-
-                <td><a href="{{ url_for('delete_client', client_id=client['client_id']) }}" class="btn btn-danger btn-sm">Supprimer</a></td>
+                <td>{{ client['customer_unique_id'] }}</td>
+                <td>{{ client['order_id_count'] }}</td>
+                <td>{{ client['review_score_mean'] }}</td>
+                <td>{{ client['product_id_count'] }}</td>
+                <td>{{ client['total_payment_value_sum'] }}</td>
+                <td>{{ client['review_score_mean:1'] }}</td>
+                <td>{{ client['customer_zip_code_prefix_last'] }}</td>
+                <td>
+                    <a href="{{ url_for('delete_client', client_id=client['customer_unique_id']) }}" class="btn btn-danger btn-sm">Supprimer</a>
+                    <a href="{{ url_for('edit_client', client_id=client['customer_unique_id']) }}" class="btn btn-warning btn-sm ms-2">Modifier</a>
+                </td>
             </tr>
             {% endfor %}
         </tbody>
@@ -68,7 +73,6 @@
             {% endif %}
         </ul>
         <a href="{{ url_for('logout') }}">Se déconnecter</a>
-
     </nav>
 </body>
 </html>

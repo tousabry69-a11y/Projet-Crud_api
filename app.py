@@ -24,7 +24,7 @@ def index():
 
     conn = get_db_connection()
     clients = conn.execute(
-        'SELECT * FROM clients LIMIT ? OFFSET ?', (per_page, offset)
+        'SELECT * FROM clients ORDER BY rowid DESC LIMIT ? OFFSET ?', (per_page, offset)
     ).fetchall()
 
     total_clients = conn.execute('SELECT COUNT(*) FROM clients').fetchone()[0]
@@ -41,11 +41,12 @@ def add_client():
     note_moyenne = request.form['note_moyenne']
     nb_produits = request.form['nb_produits']
     total_paiements = request.form['total_paiements']
+    score_moyen = request.form['score_moyen']
     code_postal = request.form['code_postal']
 
     conn = get_db_connection()
-    conn.execute('INSERT INTO clients VALUES (?, ?, ?, ?, ?, ?)',
-                 (client_id, nb_commandes, note_moyenne, nb_produits, total_paiements, code_postal))
+    conn.execute('INSERT INTO clients VALUES (?, ?, ?, ?, ?, ?,?)',
+                 (client_id, nb_commandes, note_moyenne, nb_produits, total_paiements, score_moyen, code_postal))
     conn.commit()
     conn.close()
     return redirect(url_for('index'))
@@ -53,7 +54,7 @@ def add_client():
 @app.route('/delete/<client_id>')
 def delete_client(client_id):
     conn = get_db_connection()
-    conn.execute('DELETE FROM clients WHERE client_id = ?', (client_id,))
+    conn.execute('DELETE FROM clients WHERE customer_unique_id = ?', (client_id,))
     conn.commit()
     conn.close()
     return redirect(url_for('index'))
@@ -67,7 +68,7 @@ def register():
 
         conn = get_db_connection()
         try:
-            conn.execute('INSERT INTO users (UID, UNAME) VALUES (?, ?)', (username, hashed_password))
+            conn.execute('INSERT INTO users (username, password) VALUES (?, ?)', (username, hashed_password))
             conn.commit()
             flash('Inscription réussie, connecte-toi.')
             return redirect(url_for('login'))
@@ -94,6 +95,31 @@ def login():
         else:
             flash('Nom d’utilisateur ou mot de passe incorrect.')
     return render_template('login.html')
+
+@app.route('/edit/<client_id>', methods=['GET', 'POST'])
+def edit_client(client_id):
+    conn = get_db_connection()
+    if request.method == 'POST':
+        order_id_count = request.form['order_id_count']
+        review_score_mean = request.form['review_score_mean']
+        product_id_count = request.form['product_id_count']
+        total_payment_value_sum = request.form['total_payment_value_sum']
+        review_score_mean_1 = request.form['review_score_mean_1']
+        customer_zip_code_prefix_last = request.form['customer_zip_code_prefix_last']
+
+        conn.execute('''
+            UPDATE clients
+            SET order_id_count = ?, review_score_mean = ?, product_id_count = ?, total_payment_value_sum = ?, review_score_mean_1 = ?, customer_zip_code_prefix_last = ?
+            WHERE customer_unique_id = ?
+        ''', (order_id_count, review_score_mean, product_id_count, total_payment_value_sum, review_score_mean_1, customer_zip_code_prefix_last, client_id))
+        conn.commit()
+        conn.close()
+        return redirect(url_for('index'))
+    else:
+        data = conn.execute('SELECT * FROM clients WHERE customer_unique_id = ?', (client_id,)).fetchone()
+        conn.close()
+        return render_template('edit_client.html', data=data)
+
 
 @app.route('/logout')
 def logout():
