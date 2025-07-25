@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un client</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+    <h2>Ajouter un nouveau client</h2>
+    <form method="post">
+        <input type="text" name="customer_unique_id" placeholder="ID client" class="form-control mb-2" required>
+        <input type="text" name="order_id_count" placeholder="Nombre de commandes" class="form-control mb-2">
+        <input type="text" name="review_score_mean" placeholder="Note moyenne" class="form-control mb-2">
+        <input type="text" name="product_id_count" placeholder="Nb produits" class="form-control mb-2">
+        <input type="text" name="total_payment_value_sum" placeholder="Paiement total" class="form-control mb-2">
+        <input type="text" name="review_score_mean_1" placeholder="Review Score 1" class="form-control mb-2">
+        <input type="text" name="customer_zip_code_prefix_last" placeholder="Code Postal" class="form-control mb-2">
+        <button type="submit" class="btn btn-success">Ajouter</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Retour</a>
+    </form>
+</body>
+</html>

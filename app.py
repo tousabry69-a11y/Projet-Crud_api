@@ -1,60 +1,106 @@
+from flask import session, flash
+from werkzeug.security import generate_password_hash, check_password_hash
+
+from flask import Flask, render_template, request, redirect, url_for
+import sqlite3
+
+app = Flask(__name__)
+
+app.secret_key = 'admin123'  # change-la en prod
 
 
-from flask import Flask,render_template,request,redirect,url_for,flash
-import sqlite3 as sql
-app=Flask(__name__)
+def get_db_connection():
+    conn = sqlite3.connect('data.db')
+    conn.row_factory = sqlite3.Row
+    return conn
 
-@app.route("/")
-@app.route("/index")
+@app.route('/')
 def index():
-    con=sql.connect("data.db")
-    con.row_factory=sql.Row
-    cur=con.cursor()
-    cur.execute("select * from users")
-    data=cur.fetchall()
-    return render_template("index.html",datas=data)
+    if 'username' not in session:
+        return redirect(url_for('login'))
+    page = request.args.get('page', 1, type=int)
+    per_page = 20
+    offset = (page - 1) * per_page
 
-@app.route("/add_user",methods=['POST','GET'])
-def add_user():
-    if request.method=='POST':
-        uname=request.form['uname']
-        contact=request.form['contact']
-        con=sql.connect("db_web.db")
-        cur=con.cursor()
-        cur.execute("insert into users(UNAME,CONTACT) values (?,?)",(uname,contact))
-        con.commit()
-        flash('User Added','success')
-        return redirect(url_for("index"))
-    return render_template("add_user.html")
+    conn = get_db_connection()
+    clients = conn.execute(
+        'SELECT * FROM clients LIMIT ? OFFSET ?', (per_page, offset)
+    ).fetchall()
 
-@app.route("/edit_user/<string:uid>",methods=['POST','GET'])
-def edit_user(uid):
-    if request.method=='POST':
-        uname=request.form['uname']
-        contact=request.form['contact']
-        con=sql.connect("db_web.db")
-        cur=con.cursor()
-        cur.execute("update users set UNAME=?,CONTACT=? where UID=?",(uname,contact,uid))
-        con.commit()
-        flash('User Updated','success')
-        return redirect(url_for("index"))
-    con=sql.connect("db_web.db")
-    con.row_factory=sql.Row
-    cur=con.cursor()
-    cur.execute("select * from users where UID=?",(uid,))
-    data=cur.fetchone()
-    return render_template("edit_user.html",datas=data)
-    
-@app.route("/delete_user/<string:uid>",methods=['GET'])
-def delete_user(uid):
-    con=sql.connect("db_web.db")
-    cur=con.cursor()
-    cur.execute("delete from users where UID=?",(uid,))
-    con.commit()
-    flash('User Deleted','warning')
-    return redirect(url_for("index"))
-    
-if __name__=='__main__':
-    app.secret_key='admin123'
-    app.run(debug=True, use_reloader=False)
+    total_clients = conn.execute('SELECT COUNT(*) FROM clients').fetchone()[0]
+    conn.close()
 
+    total_pages = (total_clients + per_page - 1) // per_page
+
+    return render_template('index.html', clients=clients, page=page, total_pages=total_pages)
+
+@app.route('/add', methods=['POST'])
+def add_client():
+    client_id = request.form['client_id']
+    nb_commandes = request.form['nb_commandes']
+    note_moyenne = request.form['note_moyenne']
+    nb_produits = request.form['nb_produits']
+    total_paiements = request.form['total_paiements']
+    code_postal = request.form['code_postal']
+
+    conn = get_db_connection()
+    conn.execute('INSERT INTO clients VALUES (?, ?, ?, ?, ?, ?)',
+                 (client_id, nb_commandes, note_moyenne, nb_produits, total_paiements, code_postal))
+    conn.commit()
+    conn.close()
+    return redirect(url_for('index'))
+
+@app.route('/delete/<client_id>')
+def delete_client(client_id):
+    conn = get_db_connection()
+    conn.execute('DELETE FROM clients WHERE client_id = ?', (client_id,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for('index'))
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        hashed_password = generate_password_hash(password)
+
+        conn = get_db_connection()
+        try:
+            conn.execute('INSERT INTO users (UID, UNAME) VALUES (?, ?)', (username, hashed_password))
+            conn.commit()
+            flash('Inscription réussie, connecte-toi.')
+            return redirect(url_for('login'))
+        except:
+            flash('Nom d’utilisateur déjà utilisé.')
+        finally:
+            conn.close()
+    return render_template('register.html')
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+
+        conn = get_db_connection()
+        user = conn.execute('SELECT * FROM users WHERE username = ?', (username,)).fetchone()
+        conn.close()
+
+        if user and check_password_hash(user['password'], password):
+            session['username'] = username
+            flash('Connexion réussie.')
+            return redirect(url_for('index'))
+        else:
+            flash('Nom d’utilisateur ou mot de passe incorrect.')
+    return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+    session.pop('username', None)
+    flash('Déconnecté.')
+    return redirect(url_for('login'))
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
