@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Connexion</h2>
+<form method="POST">
+    Nom d'utilisateur: <input name="username"><br>
+    Mot de passe: <input type="password" name="password"><br>
+    <button type="submit">Connexion</button>
+</form>
+<p><a href="{{ url_for('auth.register') }}">Créer un compte</a></p>
+{% endblock %}

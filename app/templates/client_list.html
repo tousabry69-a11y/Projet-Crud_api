@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Liste des clients</h2>
+<a href="{{ url_for('main.add_client') }}">Ajouter un client</a> |
+<a href="{{ url_for('auth.logout') }}">Déconnexion</a>
+<table border="1">
+    <tr>
+        <th>ID</th><th>Commandes</th><th>Score</th><th>Produits</th><th>Montant</th><th>Score1</th><th>Code Postal</th><th>Actions</th>
+    </tr>
+    {% for c in clients.items %}
+    <tr>
+        <td>{{ c.customer_unique_id }}</td>
+        <td>{{ c.order_id_count }}</td>
+        <td>{{ c.review_score_mean }}</td>
+        <td>{{ c.product_id_count }}</td>
+        <td>{{ c.total_payment_value_sum }}</td>
+        <td>{{ c.review_score_mean_1 }}</td>
+        <td>{{ c.customer_zip_code_prefix_last }}</td>
+        <td>
+            <a href="{{ url_for('main.edit_client', id=c.customer_unique_id) }}">Modifier</a>
+            <a href="{{ url_for('main.delete_client', id=c.customer_unique_id) }}">Supprimer</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<div class="pagination">
+    {% if clients.has_prev %}
+        <a href="{{ url_for('main.client_list', page=clients.prev_num) }}">« Précédent</a>
+    {% endif %}
+
+    Page {{ clients.page }} sur {{ clients.pages }}
+
+    {% if clients.has_next %}
+        <a href="{{ url_for('main.client_list', page=clients.next_num) }}">Suivant »</a>
+    {% endif %}
+</div>
+{% endblock %}
