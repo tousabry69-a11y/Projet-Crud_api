@@ -1,15 +1,18 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="form-container">
-    <h2>Créer un compte</h2>
-    <form method="POST" class="styled-form">
-        <label for="username">Nom d'utilisateur</label>
-        <input name="username" id="username" type="text" required>
+<div class="login-boxes-wrapper">
+    <div class="login-container">
+        <h2>Créer un compte</h2>
+        <form method="POST" class="styled-form">
+            <label for="username">Nom d'utilisateur</label>
+            <input name="username" id="username" type="text" required>
 
-        <label for="password">Mot de passe</label>
-        <input type="password" id="password" name="password" required>
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="password" required>
 
-        <button type="submit" class="btn-primary">Créer</button>
-    </form>
+            <button type="submit" class="btn-primary-login">Créer</button>
+            <a href="{{ url_for('auth.login') }}" class="btn-secondary-login">Retour</a>
+        </form>
+    </div>
 </div>
 {% endblock %}

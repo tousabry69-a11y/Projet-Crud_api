@@ -1,16 +1,28 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="form-container">
-    <h2>Connexion</h2>
-    <form method="POST" class="styled-form">
-        <label for="username">Nom d'utilisateur</label>
-        <input name="username" id="username" type="text" required>
+<div class="login-page-container">
+    <div class="login-boxes-wrapper">
+        <div class="welcome-container">
+            <h1>Bienvenue sur<br> Olist Client Manager</h1>
+            <p>Gérez vos clients et leurs commandes facilement.</p>
+        </div>
+        <div class="login-container">
+            <h2>Connexion</h2>
+            <form method="POST" class="styled-form">
+                <label for="username">Nom d'utilisateur</label>
+                <input name="username" id="username" type="text" required>
 
-        <label for="password">Mot de passe</label>
-        <input type="password" id="password" name="password" required>
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required>
 
-        <button type="submit" class="btn-primary">Connexion</button>
-    </form>
-    <p><a href="{{ url_for('auth.register') }}" class="form-link">Créer un compte</a></p>
+                <button type="submit" class="btn-primary-login">Connexion</button>
+            </form>
+            <p><a href="{{ url_for('auth.register') }}" class="btn-secondary-login">Créer un compte</a></p>
+        </div>
+    </div>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='images/logo_olist.svg') }}" alt="Logo entreprise" width="150">
+    </div>
 </div>
+
 {% endblock %}
