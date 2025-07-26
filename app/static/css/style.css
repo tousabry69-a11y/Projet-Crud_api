@@ -29,11 +29,16 @@ h2 {
 .client-list-container {
     display:flex;
     flex-direction: column;
+    align-items: center;
 }
 
 .client-head-container {
     display:flex;
     flex-direction: row;
+    justify-content: space-between;
+    width: 90%;
+    margin-top: 2vh;
+    margin-bottom: 2vh;
 }
 
 .info-client-container {
@@ -41,29 +46,78 @@ h2 {
     flex-direction: column;
 }
 
+.info-client-container p {
+    margin-top: 0.5rem;
+    color: #333;
+}
+
+.client-buttons-container {
+    margin-top: 10px;
+}
+
+/* Bouton principal */
+.btn-primary-client-list {
+    margin-top: 1.5rem;
+    padding: 14px 20px;
+    background-color: #0A4EE4;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary-client-list:hover {
+    background-color: #073cb1;
+    color: #fff;
+}
+
+/* Bouton secondaire */
+.btn-secondary-client-list {
+    margin-top: 0.5rem;
+    padding: 14px 20px;
+    background-color: #6e768a;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-secondary-client-list:hover {
+    background-color: #939eb6;
+    color: #fff;
+}
+
 /* ========== TABLE ========== */
 table {
-    width: 80%;
+    width: 90%;
     border-collapse: collapse;
     background-color: #ffffff;
     border-radius: 12px;
     overflow: hidden;
+    margin: 20px;
 }
 
 th, td {
-    padding: 14px 16px;
     text-align: left
 }
 
 td {
     font-size: 15px;
+    padding: 14px 25px;
 }
 
 th {
     font-size: 17px;
-    background-color: #f0f4f8;
+    background-color: #f4f4f5;
     color: #4a4a4a;
     font-weight: 600;
+    padding: 14px 16px;
 }
 
 tr:nth-child(even) {
@@ -120,12 +174,11 @@ tr:hover {
 
 /* ========== LINKS ========== */
 a {
-    color: #007bff;
     text-decoration: none;
 }
 
 a:hover {
-    color: #0056b3;
+    text-decoration: none;
 }
 
 /* ====== LOGIN/REGISTER PAGES ====== */
@@ -197,11 +250,11 @@ a:hover {
 /* Bouton principal */
 .btn-primary-login {
     margin-top: 1.5rem;
-    padding: 12px;
+    padding: 14px;
     background-color: #0A4EE4;
     color: #fff;
     border: none;
-    border-radius: 8px;
+    border-radius: 20px;
     font-size: 1rem;
     letter-spacing: 1px;
     cursor: pointer;
@@ -215,11 +268,11 @@ a:hover {
 /* Bouton secondaire */
 .btn-secondary-login {
     margin-top: 0.5rem;
-    padding: 12px;
+    padding: 14px;
     background-color: #6e768a;
     color: #fff;
     border: none;
-    border-radius: 8px;
+    border-radius: 20px;
     font-size: 1rem;
     font-weight: 400;
     cursor: pointer;

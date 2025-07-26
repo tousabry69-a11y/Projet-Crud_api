@@ -4,21 +4,22 @@
     <div class="client-head-container">
         <div class="info-client-container">
             <h2 id="h2-client_list">Liste des clients</h2>
-            <p>Nombre de clients: {{ clients.total }}</p>
+            <p>Nombre de clients total : {{ clients.total }}</p>
         </div>
+        <img src="{{ url_for('static', filename='images/logo_olist.svg') }}" alt="Logo entreprise" width="100">
         <div class="client-buttons-container">
-            <a href="{{ url_for('main.add_client') }}">Ajouter un client</a> |
-            <a href="{{ url_for('auth.logout') }}">Déconnexion</a>
+            <a href="{{ url_for('main.add_client') }}" class="btn-primary-client-list">Ajouter un client</a>
+            <a href="{{ url_for('auth.logout') }}" class="btn-secondary-client-list">Déconnexion</a>
         </div>
     </div>
     <table>
         <thead>
             <tr>
                 <th>ID client</th>
-                <th>Nbre de commandes</th>
+                <th>Total commandes</th>
                 <th>Note moyenne</th>
-                <th>Nbre de produits achetés</th>
-                <th>Montant total dépensé</th>
+                <th>Total produits</th>
+                <th>Total dépensé</th>
                 <th>Code postal</th>
                 <th></th>
             </tr>
