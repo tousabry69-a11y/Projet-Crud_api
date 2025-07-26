@@ -1,0 +1,130 @@
+/* ========== RESET & BASE ========= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family:  "Work Sans", sans-serif;
+    background-color: #f1f4f9;
+    color: #333;
+    padding: 40px;
+}
+
+/* ========== CONTAINER ========== */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+    padding: 40px;
+}
+
+/* ========== HEADINGS ========== */
+h2 {
+    font-size: 28px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* ========== TABLE STYLES ========== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 14px 16px;
+}
+
+td {
+    font-size: 15px;
+    text-align: left
+}
+
+th {
+    font-size: 17px;
+    background-color: #f0f4f8;
+    color: #4a4a4a;
+    font-weight: 600;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #f9fbfc;
+}
+
+tr:hover {
+    background-color: #eef3f7;
+}
+
+/* ========== ACTION ICONS ========== */
+.actions-cell {
+    border: none;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.action-icon {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+    margin-left: 10px;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.action-icon:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+
+/* ========== PAGINATION ========== */
+.pagination {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+}
+
+.pagination a {
+    display: inline-block;
+    margin: 0 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background-color: #e4e9f0;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.pagination a:hover {
+    background-color: #d0d7e2;
+}
+
+/* ========== LINKS ========== */
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    th, td {
+        font-size: 13px;
+    }
+
+    .action-icon {
+        width: 20px;
+        height: 20px;
+    }
+}
