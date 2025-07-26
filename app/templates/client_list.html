@@ -35,10 +35,10 @@
                 <td>{{ c.customer_zip_code_prefix_last }}</td>
                 <td class="actions-cell">
                     <a href="{{ url_for('main.edit_client', id=c.customer_unique_id) }}">
-                        <img src="https://www.svgrepo.com/show/497050/edit.svg" alt="Modifier" class="action-icon">
+                        <img src="{{ url_for('static', filename='images/icon-edit-svgrepo-com.svg') }}" alt="Modifier" class="action-icon">
                     </a>
                     <a href="{{ url_for('main.delete_client', id=c.customer_unique_id) }}">
-                        <img src="https://www.svgrepo.com/show/497608/trash.svg" alt="Supprimer" class="action-icon">
+                        <img src="{{ url_for('static', filename='images/icon-trash-svgrepo-com.svg') }}" alt="Supprimer" class="action-icon">
                     </a>
                 </td>
 

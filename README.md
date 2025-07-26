@@ -23,8 +23,13 @@ projet-crud-api/
 │   ├── models.py
 │   ├── auth/
 │   │   ├── routes.py
-│	│	└── static
-│	│			└── style.css
+│	│	├── static
+│   │	│	└── css/
+│	│	│		└── style.css
+│   │   └── images/
+│   │             ├── icon-edit-svgrepo-com.svg
+│   │             ├── icon-trash-svgrepo-com.svg
+│   │             └── logo_olist.png
 │   └── templates/
 │       ├── base.html
 │       ├── login.html

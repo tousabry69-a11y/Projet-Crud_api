@@ -115,7 +115,7 @@ td {
 th {
     font-size: 17px;
     background-color: #f4f4f5;
-    color: #4a4a4a;
+    color: #333;
     font-weight: 600;
     padding: 14px 16px;
 }
@@ -140,7 +140,7 @@ tr:hover {
     height: 24px;
     vertical-align: middle;
     margin-left: 10px;
-    opacity: 0.6;
+    opacity: 0.7;
     transition: opacity 0.2s ease;
 }
 
