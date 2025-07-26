@@ -3,15 +3,20 @@
 <h2>{{ 'Modifier' if client else 'Ajouter' }} un client</h2>
 <form method="POST">
     {% if not client %}
-        ID unique: <input name="customer_unique_id"><br>
+    ID client: <input name="customer_unique_id" type="text"><br>
+    {% else %}
+    ID client: <input name="customer_unique_id" value="{{ client.customer_unique_id }}" type="text" readonly><br>
     {% endif %}
-    Client ID: <input name="customer_unique_id" value="{{ client.customer_unique_id if client else ''  }}"><br>
-    Commandes: <input name="order_id_count" value="{{ client.order_id_count if client else '' }}"><br>
-    Score: <input name="review_score_mean" value="{{ client.review_score_mean if client else '' }}"><br>
-    Produits: <input name="product_id_count" value="{{ client.product_id_count if client else '' }}"><br>
-    Montant: <input name="total_payment_value_sum" value="{{ client.total_payment_value_sum if client else '' }}"><br>
-    Score1: <input name="review_score_mean_1" value="{{ client.review_score_mean_1 if client else '' }}"><br>
-    Code Postal: <input name="customer_zip_code_prefix_last" value="{{ client.customer_zip_code_prefix_last if client else '' }}"><br>
+    Nbre de commandes: <input name="order_id_count" value="{{ client.order_id_count if client else '' }}"
+        type="number"><br>
+    Note moyenne: <input name="review_score_mean" value="{{ client.review_score_mean if client else '' }}"
+        type="number"><br>
+    Nbre de produits achetés: <input name="product_id_count" value="{{ client.product_id_count if client else '' }}"
+        type="number"><br>
+    Montant total dépensé: <input name="total_payment_value_sum"
+        value="{{ client.total_payment_value_sum if client else '' }}" type="number"><br>
+    Code Postal: <input name="customer_zip_code_prefix_last"
+        value="{{ client.customer_zip_code_prefix_last if client else '' }}" type="text"><br>
     <button type="submit">Valider</button>
 </form>
 {% endblock %}

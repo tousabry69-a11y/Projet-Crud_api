@@ -6,12 +6,11 @@
 <table>
     <thead>
         <tr>
-            <th>ID</th>
-            <th>Nombre de commande</th>
-            <th>Score</th>
-            <th>Nombre de produits achetés</th>
-            <th>Montant total dépensé</th>
+            <th>ID client</th>
+            <th>Nbre de commandes</th>
             <th>Note moyenne</th>
+            <th>Nbre de produits achetés</th>
+            <th>Montant total dépensé</th>
             <th>Code postal</th>
             <th></th>
         </tr>
@@ -24,7 +23,6 @@
             <td>{{ c.review_score_mean }}</td>
             <td>{{ c.product_id_count }}</td>
             <td>{{ c.total_payment_value_sum }}</td>
-            <td>{{ c.review_score_mean_1 }}</td>
             <td>{{ c.customer_zip_code_prefix_last }}</td>
             <td class="actions-cell">
                 <a href="{{ url_for('main.edit_client', id=c.customer_unique_id) }}">

@@ -1,9 +1,15 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Créer un compte</h2>
-<form method="POST">
-    Nom d'utilisateur: <input name="username" type="text"><br>
-    Mot de passe: <input type="password" name="password"><br>
-    <button type="submit">Créer</button>
-</form>
+<div class="form-container">
+    <h2>Créer un compte</h2>
+    <form method="POST" class="styled-form">
+        <label for="username">Nom d'utilisateur</label>
+        <input name="username" id="username" type="text" required>
+
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit" class="btn-primary">Créer</button>
+    </form>
+</div>
 {% endblock %}

@@ -26,7 +26,6 @@ def add_client():
             review_score_mean=request.form['review_score_mean'],
             product_id_count=request.form['product_id_count'],
             total_payment_value_sum=request.form['total_payment_value_sum'],
-            review_score_mean_1=request.form['review_score_mean_1'],
             customer_zip_code_prefix_last=request.form['customer_zip_code_prefix_last']
         )
         db.session.add(client)
@@ -44,7 +43,6 @@ def edit_client(id):
         client.review_score_mean = request.form['review_score_mean']
         client.product_id_count = request.form['product_id_count']
         client.total_payment_value_sum = request.form['total_payment_value_sum']
-        client.review_score_mean_1 = request.form['review_score_mean_1']
         client.customer_zip_code_prefix_last = request.form['customer_zip_code_prefix_last']
         db.session.commit()
         return redirect(url_for('main.client_list'))
