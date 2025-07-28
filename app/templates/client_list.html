@@ -35,11 +35,21 @@
                 <td>{{ c.customer_zip_code_prefix_last }}</td>
                 <td class="actions-cell">
                     <a href="{{ url_for('main.edit_client', id=c.customer_unique_id) }}">
-                        <img src="{{ url_for('static', filename='images/icon-edit-svgrepo-com.svg') }}" alt="Modifier" class="action-icon">
+                        <svg id="edit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24"
+                            height="24">
+                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 
+               0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 
+               3.75 3.75 1.83-1.83z" />
+                        </svg>
                     </a>
                     <a href="{{ url_for('main.delete_client', id=c.customer_unique_id) }}">
-                        <img src="{{ url_for('static', filename='images/icon-trash-svgrepo-com.svg') }}" alt="Supprimer" class="action-icon">
+                        <svg id="trash-icon" class="action-icon" xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M3 6h18v2H3V6zm2 3h14l-1.5 12.5a1 1 0 0 1-1 .5H7a1 1 0 0 1-1-.5L4 9zm5 2v8h2v-8H9zm4 0v8h2v-8h-2zM9 4V3h6v1h5v2H4V4h5z" />
+                        </svg>
                     </a>
+
                 </td>
 
             </tr>

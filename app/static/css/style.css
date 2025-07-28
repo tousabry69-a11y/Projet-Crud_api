@@ -1,4 +1,4 @@
-/* ========== RESET & BASE ========= */
+/* ========== BASE ========= */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -23,6 +23,29 @@ h1 {
 h2 {
     font-size: 26px;
     color: #031438;
+}
+
+
+#h2-client_list::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    background-color: #e64e36;
+    margin-top: 5px;
+    border-radius: 2px;
+}
+
+.h2-orange-underline::after {
+    content: "";
+    display: block;
+    width: 400px;
+    height: 3px;
+    background-color: #e64e36;
+    margin-top: 5px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 2px;
 }
 
 /* ========== CLIENT_LIST PAGE ========== */
@@ -101,6 +124,7 @@ table {
     border-radius: 12px;
     overflow: hidden;
     margin: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 th, td {
@@ -149,6 +173,33 @@ tr:hover {
     cursor: pointer;
 }
 
+#edit-icon {
+    fill: #526a9d;
+    transition: fill 0.2s ease;
+}
+
+#edit-icon:hover {
+    fill: #1449bb;
+    cursor: pointer;
+}
+
+#trash-icon {
+    fill: #e64e36;
+    transition: fill 0.2s ease;
+}
+
+#trash-icon:hover {
+    fill: #b33c2a;
+    cursor: pointer;
+}
+
+.actions-cell svg {
+    vertical-align: middle;
+    display: inline-block;
+    margin: 0 4px; /* espace entre les icônes */
+}
+
+
 /* ========== PAGINATION ========== */
 .pagination {
     margin-top: 30px;
@@ -169,7 +220,8 @@ tr:hover {
 }
 
 .pagination a:hover {
-    background-color: #d0d7e2;
+    background-color: #e64e36;
+    color: #fff;
 }
 
 /* ========== LINKS ========== */
@@ -181,7 +233,7 @@ a:hover {
     text-decoration: none;
 }
 
-/* ====== LOGIN/REGISTER PAGES ====== */
+/* ====== LOGIN/REGISTER/ADD PAGES ====== */
 .login-page-container {
     display: flex;
     flex-direction: column;
